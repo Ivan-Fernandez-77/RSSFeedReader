@@ -146,6 +146,12 @@ list updates immediately and remains accurate until backend restart
   `specs/001-manage-subscriptions/quickstart.md`
 - [X] T036 Review implementation against
   `.specify/memory/constitution.md` and remove debug-only code or unused demo artifacts
+- [X] T037 [P] Remove the default `UnitTest1.cs`/`Test1` scaffold from both test projects:
+  `tests/RSSFeedReader.Api.Tests/UnitTest1.cs` and
+  `tests/RSSFeedReader.UI.Tests/UnitTest1.cs`
+- [X] T038 [P] Replace the weather forecast example in
+  `backend/RSSFeedReader.Api/RSSFeedReader.Api.http` with list, valid-add, invalid-add, and
+  duplicate-add entries for `/api/subscriptions`
 
 ---
 

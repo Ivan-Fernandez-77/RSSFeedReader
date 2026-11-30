@@ -62,3 +62,13 @@ dotnet clean frontend/RSSFeedReader.UI
 dotnet build frontend/RSSFeedReader.UI
 dotnet test tests/RSSFeedReader.Api.Tests
 ```
+
+## API HTTP Requests
+
+Use `backend/RSSFeedReader.Api/RSSFeedReader.Api.http` in Visual Studio or VS Code to test the API.
+The file contains:
+
+- A `GET /api/subscriptions` request for the current list.
+- A valid `POST /api/subscriptions` request.
+- An invalid-address `POST` request expected to return `400`.
+- A duplicate `POST` request expected to return `409`.
