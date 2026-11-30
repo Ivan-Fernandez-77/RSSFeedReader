@@ -20,12 +20,12 @@ of behavioral requirements.
 
 **Purpose**: Create the backend, frontend, test projects, and solution structure
 
-- [ ] T001 Create backend ASP.NET Core API project in `backend/RSSFeedReader.Api/`
-- [ ] T002 Create Blazor WebAssembly frontend project in `frontend/RSSFeedReader.UI/`
-- [ ] T003 [P] Create API test project in `tests/RSSFeedReader.Api.Tests/`
-- [ ] T004 [P] Create frontend test project in `tests/RSSFeedReader.UI.Tests/`
-- [ ] T005 Add all four projects to a solution file at `RSSFeedReader.sln`
-- [ ] T006 Configure shared formatting settings in `.editorconfig`
+- [X] T001 Create backend ASP.NET Core API project in `backend/RSSFeedReader.Api/`
+- [X] T002 Create Blazor WebAssembly frontend project in `frontend/RSSFeedReader.UI/`
+- [X] T003 [P] Create API test project in `tests/RSSFeedReader.Api.Tests/`
+- [X] T004 [P] Create frontend test project in `tests/RSSFeedReader.UI.Tests/`
+- [X] T005 Add all four projects to a solution file at `RSSFeedReader.sln`
+- [X] T006 Configure shared formatting settings in `.editorconfig`
 
 ---
 
@@ -35,27 +35,27 @@ of behavioral requirements.
 
 **CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Create subscription API model for `Subscription.address` in
+- [X] T007 Create subscription API model for `Subscription.address` in
   `backend/RSSFeedReader.Api/Models/Subscription.cs`, preserving the required field rules from
   [data-model.md](./data-model.md) `Subscription.address`
-- [ ] T008 Create an in-memory subscription store initialized as an empty collection in
+- [X] T008 Create an in-memory subscription store initialized as an empty collection in
   `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`, implementing
   [data-model.md](./data-model.md) `Subscription List.subscriptions`
-- [ ] T009 Register the subscription store and API services in
+- [X] T009 Register the subscription store and API services in
   `backend/RSSFeedReader.Api/Program.cs`
-- [ ] T010 Configure the API CORS policy for the frontend origin in
+- [X] T010 Configure the API CORS policy for the frontend origin in
   `backend/RSSFeedReader.Api/Program.cs`
-- [ ] T011 Configure the frontend API base address from configuration in
+- [X] T011 Configure the frontend API base address from configuration in
   `frontend/RSSFeedReader.UI/Program.cs`
-- [ ] T012 Create frontend API configuration in
+- [X] T012 Create frontend API configuration in
   `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
-- [ ] T013 Remove Blazor template demo pages `Home.razor`, `Counter.razor`, and `Weather.razor`
+- [X] T013 Remove Blazor template demo pages `Home.razor`, `Counter.razor`, and `Weather.razor`
   from `frontend/RSSFeedReader.UI/Pages/`
-- [ ] T014 Remove demo-page navigation links from
+- [X] T014 Remove demo-page navigation links from
   `frontend/RSSFeedReader.UI/Layout/NavMenu.razor`
-- [ ] T015 Add a root subscription page route in
+- [X] T015 Add a root subscription page route in
   `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T016 Build both projects and verify there is exactly one root route
+- [X] T016 Build both projects and verify there is exactly one root route
 
 **Checkpoint**: Foundation ready; US1 and US2 can proceed independently
 
@@ -70,30 +70,30 @@ accept unique valid addresses while rejecting empty, malformed, and duplicate ad
 
 ### Tests for User Story 1
 
-- [ ] T017 [P] [US1] Add contract tests for `POST /api/subscriptions` success, invalid address,
+- [X] T017 [P] [US1] Add contract tests for `POST /api/subscriptions` success, invalid address,
   and duplicate responses in `tests/RSSFeedReader.Api.Tests/SubscriptionsContractTests.cs`
-- [ ] T018 [P] [US1] Add in-memory store tests for add, duplicate, and restart state behavior in
+- [X] T018 [P] [US1] Add in-memory store tests for add, duplicate, and restart state behavior in
   `tests/RSSFeedReader.Api.Tests/SubscriptionStoreTests.cs`
-- [ ] T019 [P] [US1] Add frontend interaction tests for valid add, invalid input, and duplicate
+- [X] T019 [P] [US1] Add frontend interaction tests for valid add, invalid input, and duplicate
   feedback in `tests/RSSFeedReader.UI.Tests/SubscriptionEntryTests.cs`
 
 ### Implementation for User Story 1
 
-- [ ] T020 [P] [US1] Implement HTTP/HTTPS shape validation for
+- [X] T020 [P] [US1] Implement HTTP/HTTPS shape validation for
   [data-model.md](./data-model.md) `Subscription.address` in
   `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`
-- [ ] T021 [P] [US1] Implement exact duplicate detection and ordered append behavior for
+- [X] T021 [P] [US1] Implement exact duplicate detection and ordered append behavior for
   [data-model.md](./data-model.md) `Subscription.address` and
   [data-model.md](./data-model.md) `Subscription List.subscriptions` in
   `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`
-- [ ] T022 [US1] Implement `POST /api/subscriptions` according to
+- [X] T022 [US1] Implement `POST /api/subscriptions` according to
   `specs/001-manage-subscriptions/contracts/subscriptions.openapi.yaml` in
   `backend/RSSFeedReader.Api/Endpoints/SubscriptionEndpoints.cs`
-- [ ] T023 [US1] Add frontend address entry and submission behavior in
+- [X] T023 [US1] Add frontend address entry and submission behavior in
   `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T024 [US1] Create a frontend subscription API service in
+- [X] T024 [US1] Create a frontend subscription API service in
   `frontend/RSSFeedReader.UI/Services/SubscriptionApi.cs`
-- [ ] T025 [US1] Add success, invalid-address, and duplicate feedback in
+- [X] T025 [US1] Add success, invalid-address, and duplicate feedback in
   `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
 
 **Checkpoint**: US1 is fully functional and testable independently
@@ -109,21 +109,21 @@ list updates immediately and remains accurate until backend restart
 
 ### Tests for User Story 2
 
-- [ ] T026 [P] [US2] Add contract test coverage for `GET /api/subscriptions` empty and populated
+- [X] T026 [P] [US2] Add contract test coverage for `GET /api/subscriptions` empty and populated
   states in `tests/RSSFeedReader.Api.Tests/SubscriptionsContractTests.cs`
-- [ ] T027 [P] [US2] Add frontend rendering tests for empty, populated, and post-add states in
+- [X] T027 [P] [US2] Add frontend rendering tests for empty, populated, and post-add states in
   `tests/RSSFeedReader.UI.Tests/SubscriptionListTests.cs`
 
 ### Implementation for User Story 2
 
-- [ ] T028 [P] [US2] Implement `GET /api/subscriptions` for
+- [X] T028 [P] [US2] Implement `GET /api/subscriptions` for
   [data-model.md](./data-model.md) `Subscription List.subscriptions` in
   `backend/RSSFeedReader.Api/Endpoints/SubscriptionEndpoints.cs`
-- [ ] T029 [US2] Display an empty-state message and the ordered subscription list in
+- [X] T029 [US2] Display an empty-state message and the ordered subscription list in
   `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T030 [US2] Refresh the frontend list after a successful add through
+- [X] T030 [US2] Refresh the frontend list after a successful add through
   `frontend/RSSFeedReader.UI/Services/SubscriptionApi.cs`
-- [ ] T031 [US2] Ensure no removal, persistence, feed fetching, or item-rendering behavior is
+- [X] T031 [US2] Ensure no removal, persistence, feed fetching, or item-rendering behavior is
   exposed in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
 
 **Checkpoint**: US1 and US2 both work independently and together
@@ -134,17 +134,17 @@ list updates immediately and remains accurate until backend restart
 
 **Purpose**: Final consistency, verification, and documentation
 
-- [ ] T032 [P] Run a clean backend build and API tests in
+- [X] T032 [P] Run a clean backend build and API tests in
   `backend/RSSFeedReader.Api/` and `tests/RSSFeedReader.Api.Tests/`
-- [ ] T033 [P] Run a clean frontend build and frontend tests in
+- [X] T033 [P] Run a clean frontend build and frontend tests in
   `frontend/RSSFeedReader.UI/` and `tests/RSSFeedReader.UI.Tests/`
-- [ ] T034 Verify launch port, API base URL, CORS origin, and one-root-route configuration across
+- [X] T034 Verify launch port, API base URL, CORS origin, and one-root-route configuration across
   `backend/RSSFeedReader.Api/Properties/launchSettings.json`,
   `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`, and
   `backend/RSSFeedReader.Api/Program.cs`
-- [ ] T035 Execute the manual scenarios in
+- [X] T035 Execute the manual scenarios in
   `specs/001-manage-subscriptions/quickstart.md`
-- [ ] T036 Review implementation against
+- [X] T036 Review implementation against
   `.specify/memory/constitution.md` and remove debug-only code or unused demo artifacts
 
 ---

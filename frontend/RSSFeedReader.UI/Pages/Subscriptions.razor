@@ -1,0 +1,56 @@
+@page "/"
+@using RSSFeedReader.UI.Models
+@using RSSFeedReader.UI.Services
+@inject ISubscriptionApi SubscriptionApi
+
+<PageTitle>Subscriptions</PageTitle>
+
+<h1>Subscriptions</h1>
+
+<form @onsubmit="AddSubscriptionAsync">
+  <label for="subscription-address">Feed address</label>
+  <input id="subscription-address" type="url" @bind="address" />
+  <button type="submit">Add subscription</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(feedbackMessage))
+{
+  <p role="status">@feedbackMessage</p>
+}
+
+@if (subscriptions.Count == 0)
+{
+  <p>No subscriptions have been added.</p>
+}
+else
+{
+  <ul>
+    @foreach (var subscription in subscriptions)
+    {
+      <li>@subscription.Address</li>
+    }
+  </ul>
+}
+
+@code {
+  private string address = string.Empty;
+  private string? feedbackMessage;
+  private IReadOnlyCollection<Subscription> subscriptions = [];
+
+  protected override async Task OnInitializedAsync()
+  {
+    subscriptions = await SubscriptionApi.GetSubscriptionsAsync();
+  }
+
+  private async Task AddSubscriptionAsync()
+  {
+    var result = await SubscriptionApi.AddSubscriptionAsync(address);
+    feedbackMessage = result.Message;
+
+    if (result.Succeeded)
+    {
+      address = string.Empty;
+      subscriptions = await SubscriptionApi.GetSubscriptionsAsync();
+    }
+  }
+}
