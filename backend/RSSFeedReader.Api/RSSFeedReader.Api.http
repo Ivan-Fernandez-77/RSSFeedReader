@@ -1,6 +1,29 @@
-@RSSFeedReader.Api_HostAddress = http://localhost:5135
+@RSSFeedReader.Api_HostAddress = http://localhost:5151
 
-GET {{RSSFeedReader.Api_HostAddress}}/weatherforecast/
+### List subscriptions
+GET {{RSSFeedReader.Api_HostAddress}}/api/subscriptions
 Accept: application/json
 
-###
+### Add a valid subscription
+POST {{RSSFeedReader.Api_HostAddress}}/api/subscriptions
+Content-Type: application/json
+
+{
+  "address": "https://devblogs.microsoft.com/dotnet/feed/"
+}
+
+### Reject an invalid address
+POST {{RSSFeedReader.Api_HostAddress}}/api/subscriptions
+Content-Type: application/json
+
+{
+  "address": "not-a-url"
+}
+
+### Add the duplicate used in the valid request
+POST {{RSSFeedReader.Api_HostAddress}}/api/subscriptions
+Content-Type: application/json
+
+{
+  "address": "https://devblogs.microsoft.com/dotnet/feed/"
+}
